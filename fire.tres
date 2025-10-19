@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://btekgt583ad32"]
+
+[ext_resource type="Shader" uid="uid://ev8whb2fgfe5" path="res://fire.gdshader" id="1_8kphb"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8kphb")
+shader_parameter/top_radius = 0.0
+shader_parameter/bottom_radius = 1.3350000634125
+shader_parameter/center_radius = 1.1550000548625
+shader_parameter/center_position = 0.0
+shader_parameter/cylinder_height = 4.3870002083825
+shader_parameter/bottom_curve = 0.4
+shader_parameter/_vibrate_amplitude = 0.0
+shader_parameter/_vibrate_frequency = 0.0
+shader_parameter/_speed = 1.0
+shader_parameter/_scale = 2.0

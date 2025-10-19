@@ -1,0 +1,171 @@
+[gd_scene load_steps=12 format=4 uid="uid://bsg5sk1h13mg3"]
+
+[ext_resource type="Script" uid="uid://decbewnu5j354" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://c8oltpuqw3mmp" path="res://online/input_synch.gd" id="3_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://dhbfbry4wnrqd" path="res://UI/upvote_ui.tscn" id="4_hqtel"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sweqy"]
+resource_name = "Ghost"
+cull_mode = 2
+diffuse_mode = 3
+albedo_color = Color(0.94901687, 0.94117683, 0.93725514, 1)
+roughness = 0.5
+disable_receive_shadows = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2hs0m"]
+resource_name = "Ghost_Icosphere"
+_surfaces = [{
+"aabb": AABB(-0.95105785, -1.7155561, -0.99999994, 1.9021157, 2.7155561, 1.9999999),
+"attribute_data": PackedByteArray("wy46PlZhLz9iumg+qDkbPwGjiz5WYS8/AaOLPvkRBz/R6KI+qDkbP6Euuj5WYS8/YrpoPvyIQz/R6KI+/IhDP2K6aD78iEM/I6MLPvyIQz/R6KI+/IhDPyOjCz78iEM/Bi86PfyIQz8GLzo9/IhDP8Muuj1WYS8/AAAAAFZhLz8jows+qDkbPwYvOj2oORs/Bi+6PfkRBz9xdNE+/IhDP3F00T78iEM/QLroPlZhLz8IAAA//IhDP3F00T6oORs/CAAAP/yIQz8IAAA/qDkbP0G66D75EQc/8KILP1ZhLz/YRRc//IhDP9hFFz/8iEM/wOgiP1ZhLz+oiy4//IhDP9hFFz+oORs/qIsuP/yIQz+oiy4/qDkbP8DoIj/5EQc/kC46P1ZhLz940UU//IhDP3jRRT/8iEM/YHRRP1ZhLz9IF10//IhDP3jRRT+oORs/SBddP/yIQz9IF10/qDkbP2B0UT/5EQc/MLpoP1ZhLz8YXXQ//IhDPxhddD/8iEM/"),
+"format": 34359742487,
+"index_count": 180,
+"index_data": PackedByteArray("AAABAAIAAQADAAQAAQAEAAIAAgAEAAUABgAAAAIABwACAAUABgACAAcABwAIAAYABgAIAAkABwAKAAgABgAJAAsACwAAAAYACwAJAAwACwAMAA0ACwAOAAAADQAOAAsADQAPAA4ADgAQAAAADwARAA4AEQAQAA4AEQASABAAEwAKAAcABwAFABMAEwAUAAoAEwAFABUAFgAUABMAEwAVABYABQAXABUAFgAYABQAFwAZABUAFwAaABkAFQAZABsAFgAVABsAHAAYABYAFgAbABwAHAAdABgAHAAbAB4AHwAdABwAHAAeAB8AGwAgAB4AHwAhAB0AIAAiAB4AIAAjACIAHgAiACQAHwAeACQAJQAhAB8AHwAkACUAJQAmACEAJQAkACcAKAAmACUAJQAnACgAJAApACcAKAAqACYAKQArACcAKQAsACsAJwArAC0AKAAnAC0AKAAtAC4ALgAqACgALgAvACoA"),
+"material": SubResource("StandardMaterial3D_sweqy"),
+"name": "Ghost",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("u4KNPgD65D4mxFk/wFomPnzEWT9h//8+Li0wP6aWBj+Z//8+AAAAAAAAgD8AAACAOpYGP0/EWT8AAACAHvlkP3L55D4AAACAHnkWPwAAAAC4G08/h3hzPwAAAADnNp4+HnkWP1iX27+4G08/AAAAAHXwvb///38/h3hzP3Xwvb/nNp4+AAAAAAAAAAD//38/HnkWv1iX27+4G08/HnkWvwAAAAC4G08/vpaGvr6WBj9jG08/VD45v/X55D7vlQY/wFomPnzEWT9h//8+5cPZvnnEWT++Np4+AAAAAAAAgD8AAACAh3hzPwAAAADnNp6+h3hzP1iX27/nNp6+Li0wP6aWBj+Z//++HnkWPwAAAAC4G0+/OpYGP0/EWT8AAACAHnkWP3Xwvb+4G0+/wFomPnzEWT9h//++AAAAAAAAgD8AAACAu4KNPgD65D4mxFm/AAAAAAAAAAD//3+/AAAAAFiX27///3+/vpaGvr6WBj9jG0+/HnkWvwAAAAC4G0+/wFomPnzEWT9h//++HnkWv3Xwvb+4G0+/5cPZvnnEWT++Np6+AAAAAAAAgD8AAACAVD45v/X55D7vlQa/h3hzvwAAAADnNp6+h3hzv1iX27/nNp6+D8RZv6GWBj8AAACAh3hzvwAAAADnNp4+5cPZvnnEWT++Np6+h3hzv3Xwvb/nNp4+5cPZvnnEWT++Np4+AAAAAAAAgD8AAACAVD45v/X55D7vlQY/HnkWvwAAAAC4G08/HnkWv1iX27+4G08/eJZcpP7/TbC+jfTH3Os45GSzQqf+/+2a/3//////EOXisBvP0uohkVTVqqr/////ZbJYia37l9xM2ECKP/udj9y1/3////8//3//f////z+b4P9/////Px9/nIyI+A29Ikr/f////z+KTl2JuMbhw+9qHaqa4P+/Z0m9oX+00Mq+jfTH1NvHs6ddssQ6xWnK/3///5vg/7+99bKnvwRh8P//Yp////+/vNiZzAAAEOWm9pnNUQRmo+KwG88sFdzu//8hyv///78JuEDyIhTGm/9///8AABDlotuF6QAAsc+dDB7/dgfxwv////////+/Hiru6mQf/79eCYrOjDfUvQm4QPIqJDfMAAAhyv///7+yRKbdxDqUtf9///9jH/+/vSFmySNK/79TCpymzmJmwgAAYp////+/5DDjsP9//7+dJlOKMJ2XvbJEpt1gb8nLYx//f////z+nXbLEnpA0tP9/////f/+/Z0m9obypNriKTl2JfMhgviJK/3////8/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bp5m0"]
+resource_name = "Mask-Front"
+cull_mode = 2
+diffuse_mode = 3
+albedo_color = Color(0.94901687, 0.94117683, 0.93725514, 1)
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ogan"]
+resource_name = "Mask-Back"
+cull_mode = 2
+diffuse_mode = 3
+albedo_color = Color(0.94901687, 0.94117683, 0.93725514, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_221fg"]
+resource_name = "Ghost_Icosphere_001"
+_surfaces = [{
+"aabb": AABB(-0.95105785, -0.4440028, -0.93608016, 1.9021157, 0.61922574, 1.9519153),
+"attribute_data": PackedByteArray("1KB63EuT2q+/0e+y0sWG3f9/qvP58I6jxWDC1iw6ht0/6tt5+fDnW3O+43UJKs62BQ+Oo7/RAD/Sxe8heU22mfIa93gFD+db/3/2dHlND1IJKug8LDrvIUuT6zvFYCwb/3/LC9SgPBc="),
+"format": 34896613399,
+"index_count": 120,
+"index_data": PackedByteArray("AAABAAIAAwAAAAIABAAAAAMAAwACAAUABAAGAAAABgABAAAABwAGAAQABQACAAgABQAIAAkAAQAKAAIAAgAKAAgABwALAAYADAALAAcACQAIAA0ACAAKAA0ACQANAA4ACwAPAAYADwABAAYADAAQAAsAEAAPAAsAEQAQAAwADwASAAEAAQASAAoAEwAPABAAEwASAA8AEQAUABAAFAATABAAFQAUABEACgASABYAFgASABMACgAWAA0AFwATABQAFQAXABQAFgATABcAGAAXABUADQAWABkAGQAWABcAGAAZABcADgANABkADgAZABgA"),
+"material": SubResource("StandardMaterial3D_bp5m0"),
+"name": "Mask-Front",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 26,
+"vertex_data": PackedByteArray("MqW84WXmqa3clf//IbWgv57c/8+HuDu8Gs8Bo4znKqr/fze0//8Ol///83WNp1LEnlzX6xXgDrHkMAGjjOdvqV/4FpWDeazL//9DPnFYntzAxvHSIXUvyZwedcTOvCC7AADzdY2n7sSe3ON1iDgn2RrPNRFyGFXwwUbJ7q+cZMODDfGiiHjrygAAQz5xWAPc/39X4Rx088jBRhm3k03Szpwet2U4NqDb5DA1EXIYYPHcleOlITVR0p5cC1r6EKnj/38AAAAAb/0ypXBIoQwH6HPh8HQi95Z7HNGcamK1QmAl/1yCmLJGW/z1dJkT4EDKSsjuYYe5W1mF6AFzxujItEXbTs3M0w1jwsbCWnL1V5Sm5E2yU9m6xv7//3+e9D+T2d7Zsafca7f29wt72epXmWv+F4Jo3pph")
+}, {
+"aabb": AABB(-0.95105785, -0.47592676, -0.93608016, 1.9021157, 0.61922574, 1.9594362),
+"attribute_data": PackedByteArray("miQ1PuDocj7tHYk+4OhyPjmwYz4oSiI+vWOgPihKIj7tHYk+2FajPY2ptz7g6HI+ObBjPrzDoT69Y6A+vMOhPvqYBj68w6E+Xe/OPrzDoT5yGrA94OhyPmMGJj28w6E+FkWhu+Docj76mAY+KEoiPmMGJj0oSiI+tRqwPdhWoz0sNeY+4OhyPl3vzj4oSiI+/Hr9PrzDoT78ev0+KEoiPi015j7YVqM9ZmAKP+Docj5OAxY/vMOhPjamIT/g6HI+TgMWPyhKIj4eSS0/KEoiPjamIT/YVqM9Buw4P+Docj4eSS0/vMOhPk4DFj+8w6E+HkktP7zDoT7ujkQ/vMOhPtYxUD/g6HI+7o5EPyhKIj6+1Fs/vMOhPr7UWz8oSiI+1jFQP9hWoz2md2c/4OhyPo4acz+8w6E+tLJoPkyHXT////8+cJB0P7SyaD4GbF4/blFwPRuPIz9uUXA903MkP////z67q3M/U9NFPwZsXj9T00U/TIddP+r6cD/TcyQ/6vpwPxuPIz940UU//IhDP0gXXT/8iEM/eNFFP/yIQz9IF10//IhDP6iLLj/8iEM/qIsuP/yIQz9xdNE+/IhDPwgAAD/8iEM/cXTRPvyIQz/R6KI+/IhDP9Hooj78iEM/CAAAP/yIQz/YRRc//IhDP9hFFz/8iEM/"),
+"format": 34359742487,
+"index_count": 180,
+"index_data": PackedByteArray("AAABAAIAAgADAAQAAgABAAMAAQAFAAMABgABAAAABgAHAAEABwAFAAEACAAGAAAABwAJAAUACAAAAAoACwAIAAoACwAKAAwACgAAAA0ADAAKAA4ADgAKAA0ADgANAA8ACQAQAAUABQAQABEACQASABAAEQAQABMAEQATABQAEAAVABMAEgAVABAAEgAWABUAFgAXABUAFQAXABgAGAAXABkAGAAZABoAFwAbABkAFgAcABcAHAAbABcAHQAcABYAHQAeABwAHAAfABsAHwAgABsAGwAgACEAHwAiACAAIQAgACMAIQAjACQAIAAlACMAIgAlACAAIgAmACUAJwAoACkAKgAnACkAKgApACsAJwAsACgALAAtACgALAAuAC0ALgAvAC0ALgAwAC8AMQAyADMAMQA0ADIANQAxADMANQAzADYANwA4ADkAOgA3ADkAOgA5ADsANwA8ADgAPAA9ADgAPAA+AD0A"),
+"material": SubResource("StandardMaterial3D_2ogan"),
+"name": "Mask-Back",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 63,
+"vertex_data": PackedByteArray("vIKNPm6Ujz2wAVQ/Li0wPxjG3jye9vQ+wVomPvi8Ej7Br+c+OpYGP3ySDD3lPxG94G6qMq6ejT2EHDG9HvlkP3Yj7L2MHga7HnkWP4Avp71NQ1Y/h3hzP24wQ764rbI+4G6qMkTeI71V/YI/h3hzPzyQpr6FJIK+vZaGviaiwT0AsEc/HnkWv4Avp71NQ1Y/VD45vwD9Orpx0wI/wVomPvi8Ej7Br+c+5MPZvoY50D30QIg+4G6qMq6ejT2EHDG9Li0wP8VXQ75Suf6+OpYGP3ySDD3lPxG9HnkWP5Rc3r60/j2/wVomPsLmmL3i/wW/4G6qMq6ejT2EHDG9vIKNPlj2mb77DVW/4G6qMqys874Ptm2/vZaGvt4nhL5ckUy/wVomPsLmmL3i/wW/5MPZvpRMB735kKy+4G6qMq6ejT2EHDG9VD45v5lna7653wO/HnkWv5Rc3r60/j2/AAAAAFZU477zom+/HnkWvz4Ezr6Y6z+/h3hzvzyQpr6FJIK+D8RZv/p+p707Kxy85MPZvpRMB735kKy+h3hzv24wQ764rbI+5MPZvoY50D30QIg+4G6qMq6ejT2EHDG9VD45vwD9Orpx0wI/HnkWv4Avp71NQ1Y/HnkWv1KcS71pVlQ/4G6qMkTeI71V/YI/HnkWv4Avp71NQ1Y/h3hzv8J/Ir7w064+h3hzv24wQ764rbI+AAAAAFBuBLzjBoI/HnkWP4Avp71NQ1Y/HnkWP1KcS71pVlQ/h3hzP24wQ764rbI+h3hzP8J/Ir7w064+h3hzv+Y3lr5N/oW+h3hzv24wQ764rbI+h3hzvzyQpr6FJIK+h3hzv8J/Ir7w064+HnkWvz4Ezr6Y6z+/HnkWv5Rc3r60/j2/h3hzP+Y3lr5N/oW+HnkWP5Rc3r60/j2/h3hzPzyQpr6FJIK+h3hzP8J/Ir7w064+h3hzP24wQ764rbI+HnkWPz4Ezr6Y6z+/4G6qMqys874Ptm2/AAAAAFZU477zom+/dUhSEW758FF9SDUpYvHaZwJ2vghQ/IViGGpEKbPnh2z/f14Xd/HJZ1hGs0ZdF89/rZWsQ4PyF194pKQ9rvA8cVGBbT1O+cc92aeqLowUyHGMsAIQJNy2PHloz0PGxyo8Db+ZLKi5TTICdr4II+LAQ+GThhvszRA3/39eFzjcuzzjWdhNkQ69ZxhqRClGBgdq/6UzFvgHm11EeTkuuxXTZf9/XheHDslnhG1SVogG2FGImuMCFAcQQhyQO067I7k8RHk5LnQgEDj6kJQv2SpZQf9/XhfGI7s8BqvpVGlPujgVWQoaeDtQOYAH6/7///+/RQkX0P///78DWBcremUuOK6y80DBf0o0+pCUL8J1jTDOXNA+L5l5NeGThhvNi846/39eF/9/UDQNv5ksCKs4PHloz0OWsQjLFFfBpMa6BOpRgW09GP5FwXloz0OIk8nUVTIwoPanR+7OXNA+9FqO1H1/hLEo//6/rZWsQ+jVb4qXqZmkBawznXikpD07KGGUuMw8oJOjOJTzE62x////v85c0D7///8/A1gXK////z9VMjCg////P0UJF9D///+/FVkKGv///7927Fyy////v/+lMxb///+/2aeqLv///z+4zDyg////P3ikpD3///8/hPYhz////7+ImuMC////v4AH6/7///+/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_onrkg"]
+properties/0/path = NodePath(".:player_id")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:image_data_tex")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:position")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Ghost:rotation:y")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:mask_colour")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:is_npc")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath(".:username")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath(".:upvotes")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_i3pqv"]
+properties/0/path = NodePath("InputSynchronizer:input_dir")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Chat:text")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("TwistPivot:rotation:y")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i3pqv"]
+radius = 1.3808594
+height = 3.0512695
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("1_onrkg")
+
+[node name="Ghost" type="Node3D" parent="."]
+
+[node name="Ghost" type="MeshInstance3D" parent="Ghost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0281277, 0)
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_2hs0m")
+skeleton = NodePath("")
+
+[node name="Mask" type="MeshInstance3D" parent="Ghost"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 2.034236, 1.0480618)
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_221fg")
+skeleton = NodePath("")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_onrkg")
+
+[node name="InputSynchronizer" type="MultiplayerSynchronizer" parent="."]
+unique_name_in_owner = true
+replication_config = SubResource("SceneReplicationConfig_i3pqv")
+script = ExtResource("3_i3pqv")
+
+[node name="TwistPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="PitchPivot" type="Node3D" parent="TwistPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="TwistPivot/PitchPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5133314, 0)
+shape = SubResource("CapsuleShape3D_i3pqv")
+
+[node name="Chat" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3573756, 0)
+billboard = 1
+double_sided = false
+font_size = 50
+
+[node name="ChatTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="NPCMoveTimer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="UpvoteUI" parent="." instance=ExtResource("4_hqtel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1369133, 0)
+visible = false

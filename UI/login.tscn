@@ -1,0 +1,152 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmb21oqydgurq"]
+
+[ext_resource type="Script" uid="uid://cxmd0ykddo2pb" path="res://UI/login.gd" id="1_ix15r"]
+[ext_resource type="Script" uid="uid://3e88mouhgbg3" path="res://UI/popup.gd" id="2_r4yt6"]
+[ext_resource type="PackedScene" uid="uid://csouc7n4ey7ef" path="res://UI/in_game_options.tscn" id="3_2c6ok"]
+
+[node name="Login" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ix15r")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+
+[node name="GameName" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -138.0
+offset_top = 119.0
+offset_right = 138.0
+offset_bottom = 174.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "Ghostquerade"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Login"
+
+[node name="Toggle" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Toggle"]
+layout_mode = 2
+text = "Login/Register:"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/Toggle"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Username" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/Username"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Username"
+
+[node name="Password" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/Password"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Password"
+secret = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="Login" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Login"
+
+[node name="Register" type="Button" parent="VBoxContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Register"
+
+[node name="PopUp" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_r4yt6")
+
+[node name="ColorRect" type="ColorRect" parent="PopUp"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -112.0
+offset_right = 115.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23753911, 0.23753914, 0.23753911, 1)
+
+[node name="Label" type="Label" parent="PopUp/ColorRect"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 39.0
+offset_right = 172.0
+offset_bottom = 88.0
+text = "Password is incorrect"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="PopUp/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = 42.5
+offset_right = 25.0
+offset_bottom = 73.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Close
+"
+
+[node name="InGameOptions" parent="." instance=ExtResource("3_2c6ok")]
+layout_mode = 1

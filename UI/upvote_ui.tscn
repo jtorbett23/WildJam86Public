@@ -1,0 +1,63 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhbfbry4wnrqd"]
+
+[ext_resource type="Script" uid="uid://jv5sv5tsjeab" path="res://UI/upvote_ui.gd" id="1_mmxil"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_tb4uc"]
+viewport_path = NodePath("Sprite3D/SubViewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb4uc"]
+size = Vector3(0.93151855, 0.5319519, 0.7200928)
+
+[node name="UpvoteUI" type="Node3D"]
+script = ExtResource("1_mmxil")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 2
+texture = SubResource("ViewportTexture_tb4uc")
+
+[node name="ButtonArea" type="Area3D" parent="Sprite3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sprite3D/ButtonArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019348145, -0.0013329089, 0.02557373)
+shape = SubResource("BoxShape3D_tb4uc")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D"]
+size = Vector2i(128, 128)
+
+[node name="Control" type="Control" parent="Sprite3D/SubViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Sprite3D/SubViewport/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = -29.0
+offset_right = 41.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Sprite3D/SubViewport/Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Upvotes" type="Label" parent="Sprite3D/SubViewport/Control/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Upvotes: 0"
+
+[node name="Button" type="Button" parent="Sprite3D/SubViewport/Control/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Upvote
+"

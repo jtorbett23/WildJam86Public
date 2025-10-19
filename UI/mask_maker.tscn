@@ -1,0 +1,307 @@
+[gd_scene load_steps=16 format=4 uid="uid://dl682av6g62j4"]
+
+[ext_resource type="Script" uid="uid://ld6bc1unrqoq" path="res://UI/mask_maker.gd" id="1_miu5c"]
+[ext_resource type="PackedScene" uid="uid://csouc7n4ey7ef" path="res://UI/in_game_options.tscn" id="2_5rotf"]
+[ext_resource type="Script" uid="uid://d21rtxxbd2lo3" path="res://UI/drawer.gd" id="3_35qqh"]
+[ext_resource type="Script" uid="uid://dhdgyrnfqdt7v" path="res://UI/ui_mask.gd" id="3_kcflt"]
+[ext_resource type="Texture2D" uid="uid://bqvdlyhuaid41" path="res://assets/images/MaskRef.png" id="4_miu5c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gnqg6"]
+resource_name = "Ghost"
+cull_mode = 2
+diffuse_mode = 2
+albedo_color = Color(0.94901687, 0.94117683, 0.93725514, 1)
+roughness = 0.5
+disable_receive_shadows = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_miu5c"]
+resource_name = "Ghost_Icosphere"
+_surfaces = [{
+"aabb": AABB(-0.95105785, -1.7155561, -0.99999994, 1.9021157, 2.7155561, 1.9999999),
+"attribute_data": PackedByteArray("wy46PlZhLz9iumg+qDkbPwGjiz5WYS8/AaOLPvkRBz/R6KI+qDkbP6Euuj5WYS8/YrpoPvyIQz/R6KI+/IhDP2K6aD78iEM/I6MLPvyIQz/R6KI+/IhDPyOjCz78iEM/Bi86PfyIQz8GLzo9/IhDP8Muuj1WYS8/AAAAAFZhLz8jows+qDkbPwYvOj2oORs/Bi+6PfkRBz9xdNE+/IhDP3F00T78iEM/QLroPlZhLz8IAAA//IhDP3F00T6oORs/CAAAP/yIQz8IAAA/qDkbP0G66D75EQc/8KILP1ZhLz/YRRc//IhDP9hFFz/8iEM/wOgiP1ZhLz+oiy4//IhDP9hFFz+oORs/qIsuP/yIQz+oiy4/qDkbP8DoIj/5EQc/kC46P1ZhLz940UU//IhDP3jRRT/8iEM/YHRRP1ZhLz9IF10//IhDP3jRRT+oORs/SBddP/yIQz9IF10/qDkbP2B0UT/5EQc/MLpoP1ZhLz8YXXQ//IhDPxhddD/8iEM/"),
+"format": 34359742487,
+"index_count": 180,
+"index_data": PackedByteArray("AAABAAIAAQADAAQAAQAEAAIAAgAEAAUABgAAAAIABwACAAUABgACAAcABwAIAAYABgAIAAkABwAKAAgABgAJAAsACwAAAAYACwAJAAwACwAMAA0ACwAOAAAADQAOAAsADQAPAA4ADgAQAAAADwARAA4AEQAQAA4AEQASABAAEwAKAAcABwAFABMAEwAUAAoAEwAFABUAFgAUABMAEwAVABYABQAXABUAFgAYABQAFwAZABUAFwAaABkAFQAZABsAFgAVABsAHAAYABYAFgAbABwAHAAdABgAHAAbAB4AHwAdABwAHAAeAB8AGwAgAB4AHwAhAB0AIAAiAB4AIAAjACIAHgAiACQAHwAeACQAJQAhAB8AHwAkACUAJQAmACEAJQAkACcAKAAmACUAJQAnACgAJAApACcAKAAqACYAKQArACcAKQAsACsAJwArAC0AKAAnAC0AKAAtAC4ALgAqACgALgAvACoA"),
+"material": SubResource("StandardMaterial3D_gnqg6"),
+"name": "Ghost",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("u4KNPgD65D4mxFk/wFomPnzEWT9h//8+Li0wP6aWBj+Z//8+AAAAAAAAgD8AAACAOpYGP0/EWT8AAACAHvlkP3L55D4AAACAHnkWPwAAAAC4G08/h3hzPwAAAADnNp4+HnkWP1iX27+4G08/AAAAAHXwvb///38/h3hzP3Xwvb/nNp4+AAAAAAAAAAD//38/HnkWv1iX27+4G08/HnkWvwAAAAC4G08/vpaGvr6WBj9jG08/VD45v/X55D7vlQY/wFomPnzEWT9h//8+5cPZvnnEWT++Np4+AAAAAAAAgD8AAACAh3hzPwAAAADnNp6+h3hzP1iX27/nNp6+Li0wP6aWBj+Z//++HnkWPwAAAAC4G0+/OpYGP0/EWT8AAACAHnkWP3Xwvb+4G0+/wFomPnzEWT9h//++AAAAAAAAgD8AAACAu4KNPgD65D4mxFm/AAAAAAAAAAD//3+/AAAAAFiX27///3+/vpaGvr6WBj9jG0+/HnkWvwAAAAC4G0+/wFomPnzEWT9h//++HnkWv3Xwvb+4G0+/5cPZvnnEWT++Np6+AAAAAAAAgD8AAACAVD45v/X55D7vlQa/h3hzvwAAAADnNp6+h3hzv1iX27/nNp6+D8RZv6GWBj8AAACAh3hzvwAAAADnNp4+5cPZvnnEWT++Np6+h3hzv3Xwvb/nNp4+5cPZvnnEWT++Np4+AAAAAAAAgD8AAACAVD45v/X55D7vlQY/HnkWvwAAAAC4G08/HnkWv1iX27+4G08/eJZcpP7/TbC+jfTH3Os45GSzQqf+/+2a/3//////EOXisBvP0uohkVTVqqr/////ZbJYia37l9xM2ECKP/udj9y1/3////8//3//f////z+b4P9/////Px9/nIyI+A29Ikr/f////z+KTl2JuMbhw+9qHaqa4P+/Z0m9oX+00Mq+jfTH1NvHs6ddssQ6xWnK/3///5vg/7+99bKnvwRh8P//Yp////+/vNiZzAAAEOWm9pnNUQRmo+KwG88sFdzu//8hyv///78JuEDyIhTGm/9///8AABDlotuF6QAAsc+dDB7/dgfxwv////////+/Hiru6mQf/79eCYrOjDfUvQm4QPIqJDfMAAAhyv///7+yRKbdxDqUtf9///9jH/+/vSFmySNK/79TCpymzmJmwgAAYp////+/5DDjsP9//7+dJlOKMJ2XvbJEpt1gb8nLYx//f////z+nXbLEnpA0tP9/////f/+/Z0m9obypNriKTl2JfMhgviJK/3////8/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5rotf"]
+resource_name = "Mask-Front"
+cull_mode = 2
+diffuse_mode = 2
+albedo_color = Color(0.94901687, 0.94117683, 0.93725514, 1)
+roughness = 0.5
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynnur"]
+resource_name = "Mask-Back"
+cull_mode = 2
+diffuse_mode = 2
+albedo_color = Color(0.94901687, 0.94117683, 0.93725514, 1)
+roughness = 0.5
+disable_receive_shadows = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_07q7c"]
+resource_name = "Ghost_Icosphere_001"
+_surfaces = [{
+"aabb": AABB(-0.95105785, -0.4440028, -0.93608016, 1.9021157, 0.61922574, 1.9519153),
+"attribute_data": PackedByteArray("1KB63EuT2q+/0e+y0sWG3f9/qvP58I6jxWDC1iw6ht0/6tt5+fDnW3O+43UJKs62BQ+Oo7/RAD/Sxe8heU22mfIa93gFD+db/3/2dHlND1IJKug8LDrvIUuT6zvFYCwb/3/LC9SgPBc="),
+"format": 34896613399,
+"index_count": 120,
+"index_data": PackedByteArray("AAABAAIAAwAAAAIABAAAAAMAAwACAAUABAAGAAAABgABAAAABwAGAAQABQACAAgABQAIAAkAAQAKAAIAAgAKAAgABwALAAYADAALAAcACQAIAA0ACAAKAA0ACQANAA4ACwAPAAYADwABAAYADAAQAAsAEAAPAAsAEQAQAAwADwASAAEAAQASAAoAEwAPABAAEwASAA8AEQAUABAAFAATABAAFQAUABEACgASABYAFgASABMACgAWAA0AFwATABQAFQAXABQAFgATABcAGAAXABUADQAWABkAGQAWABcAGAAZABcADgANABkADgAZABgA"),
+"material": SubResource("StandardMaterial3D_5rotf"),
+"name": "Mask-Front",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 26,
+"vertex_data": PackedByteArray("MqW84WXmqa3clf//IbWgv57c/8+HuDu8Gs8Bo4znKqr/fze0//8Ol///83WNp1LEnlzX6xXgDrHkMAGjjOdvqV/4FpWDeazL//9DPnFYntzAxvHSIXUvyZwedcTOvCC7AADzdY2n7sSe3ON1iDgn2RrPNRFyGFXwwUbJ7q+cZMODDfGiiHjrygAAQz5xWAPc/39X4Rx088jBRhm3k03Szpwet2U4NqDb5DA1EXIYYPHcleOlITVR0p5cC1r6EKnj/38AAAAAb/0ypXBIoQwH6HPh8HQi95Z7HNGcamK1QmAl/1yCmLJGW/z1dJkT4EDKSsjuYYe5W1mF6AFzxujItEXbTs3M0w1jwsbCWnL1V5Sm5E2yU9m6xv7//3+e9D+T2d7Zsafca7f29wt72epXmWv+F4Jo3pph")
+}, {
+"aabb": AABB(-0.95105785, -0.47592676, -0.93608016, 1.9021157, 0.61922574, 1.9594362),
+"attribute_data": PackedByteArray("miQ1PuDocj7tHYk+4OhyPjmwYz4oSiI+vWOgPihKIj7tHYk+2FajPY2ptz7g6HI+ObBjPrzDoT69Y6A+vMOhPvqYBj68w6E+Xe/OPrzDoT5yGrA94OhyPmMGJj28w6E+FkWhu+Docj76mAY+KEoiPmMGJj0oSiI+tRqwPdhWoz0sNeY+4OhyPl3vzj4oSiI+/Hr9PrzDoT78ev0+KEoiPi015j7YVqM9ZmAKP+Docj5OAxY/vMOhPjamIT/g6HI+TgMWPyhKIj4eSS0/KEoiPjamIT/YVqM9Buw4P+Docj4eSS0/vMOhPk4DFj+8w6E+HkktP7zDoT7ujkQ/vMOhPtYxUD/g6HI+7o5EPyhKIj6+1Fs/vMOhPr7UWz8oSiI+1jFQP9hWoz2md2c/4OhyPo4acz+8w6E+tLJoPkyHXT////8+cJB0P7SyaD4GbF4/blFwPRuPIz9uUXA903MkP////z67q3M/U9NFPwZsXj9T00U/TIddP+r6cD/TcyQ/6vpwPxuPIz940UU//IhDP0gXXT/8iEM/eNFFP/yIQz9IF10//IhDP6iLLj/8iEM/qIsuP/yIQz9xdNE+/IhDPwgAAD/8iEM/cXTRPvyIQz/R6KI+/IhDP9Hooj78iEM/CAAAP/yIQz/YRRc//IhDP9hFFz/8iEM/"),
+"format": 34359742487,
+"index_count": 180,
+"index_data": PackedByteArray("AAABAAIAAgADAAQAAgABAAMAAQAFAAMABgABAAAABgAHAAEABwAFAAEACAAGAAAABwAJAAUACAAAAAoACwAIAAoACwAKAAwACgAAAA0ADAAKAA4ADgAKAA0ADgANAA8ACQAQAAUABQAQABEACQASABAAEQAQABMAEQATABQAEAAVABMAEgAVABAAEgAWABUAFgAXABUAFQAXABgAGAAXABkAGAAZABoAFwAbABkAFgAcABcAHAAbABcAHQAcABYAHQAeABwAHAAfABsAHwAgABsAGwAgACEAHwAiACAAIQAgACMAIQAjACQAIAAlACMAIgAlACAAIgAmACUAJwAoACkAKgAnACkAKgApACsAJwAsACgALAAtACgALAAuAC0ALgAvAC0ALgAwAC8AMQAyADMAMQA0ADIANQAxADMANQAzADYANwA4ADkAOgA3ADkAOgA5ADsANwA8ADgAPAA9ADgAPAA+AD0A"),
+"material": SubResource("StandardMaterial3D_ynnur"),
+"name": "Mask-Back",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 63,
+"vertex_data": PackedByteArray("vIKNPm6Ujz2wAVQ/Li0wPxjG3jye9vQ+wVomPvi8Ej7Br+c+OpYGP3ySDD3lPxG94G6qMq6ejT2EHDG9HvlkP3Yj7L2MHga7HnkWP4Avp71NQ1Y/h3hzP24wQ764rbI+4G6qMkTeI71V/YI/h3hzPzyQpr6FJIK+vZaGviaiwT0AsEc/HnkWv4Avp71NQ1Y/VD45vwD9Orpx0wI/wVomPvi8Ej7Br+c+5MPZvoY50D30QIg+4G6qMq6ejT2EHDG9Li0wP8VXQ75Suf6+OpYGP3ySDD3lPxG9HnkWP5Rc3r60/j2/wVomPsLmmL3i/wW/4G6qMq6ejT2EHDG9vIKNPlj2mb77DVW/4G6qMqys874Ptm2/vZaGvt4nhL5ckUy/wVomPsLmmL3i/wW/5MPZvpRMB735kKy+4G6qMq6ejT2EHDG9VD45v5lna7653wO/HnkWv5Rc3r60/j2/AAAAAFZU477zom+/HnkWvz4Ezr6Y6z+/h3hzvzyQpr6FJIK+D8RZv/p+p707Kxy85MPZvpRMB735kKy+h3hzv24wQ764rbI+5MPZvoY50D30QIg+4G6qMq6ejT2EHDG9VD45vwD9Orpx0wI/HnkWv4Avp71NQ1Y/HnkWv1KcS71pVlQ/4G6qMkTeI71V/YI/HnkWv4Avp71NQ1Y/h3hzv8J/Ir7w064+h3hzv24wQ764rbI+AAAAAFBuBLzjBoI/HnkWP4Avp71NQ1Y/HnkWP1KcS71pVlQ/h3hzP24wQ764rbI+h3hzP8J/Ir7w064+h3hzv+Y3lr5N/oW+h3hzv24wQ764rbI+h3hzvzyQpr6FJIK+h3hzv8J/Ir7w064+HnkWvz4Ezr6Y6z+/HnkWv5Rc3r60/j2/h3hzP+Y3lr5N/oW+HnkWP5Rc3r60/j2/h3hzPzyQpr6FJIK+h3hzP8J/Ir7w064+h3hzP24wQ764rbI+HnkWPz4Ezr6Y6z+/4G6qMqys874Ptm2/AAAAAFZU477zom+/dUhSEW758FF9SDUpYvHaZwJ2vghQ/IViGGpEKbPnh2z/f14Xd/HJZ1hGs0ZdF89/rZWsQ4PyF194pKQ9rvA8cVGBbT1O+cc92aeqLowUyHGMsAIQJNy2PHloz0PGxyo8Db+ZLKi5TTICdr4II+LAQ+GThhvszRA3/39eFzjcuzzjWdhNkQ69ZxhqRClGBgdq/6UzFvgHm11EeTkuuxXTZf9/XheHDslnhG1SVogG2FGImuMCFAcQQhyQO067I7k8RHk5LnQgEDj6kJQv2SpZQf9/XhfGI7s8BqvpVGlPujgVWQoaeDtQOYAH6/7///+/RQkX0P///78DWBcremUuOK6y80DBf0o0+pCUL8J1jTDOXNA+L5l5NeGThhvNi846/39eF/9/UDQNv5ksCKs4PHloz0OWsQjLFFfBpMa6BOpRgW09GP5FwXloz0OIk8nUVTIwoPanR+7OXNA+9FqO1H1/hLEo//6/rZWsQ+jVb4qXqZmkBawznXikpD07KGGUuMw8oJOjOJTzE62x////v85c0D7///8/A1gXK////z9VMjCg////P0UJF9D///+/FVkKGv///7927Fyy////v/+lMxb///+/2aeqLv///z+4zDyg////P3ikpD3///8/hPYhz////7+ImuMC////v4AH6/7///+/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3f0tl"]
+size = Vector2(10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kj0ud"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_miu5c"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_5rotf"]
+sky_material = SubResource("ProceduralSkyMaterial_miu5c")
+
+[sub_resource type="Environment" id="Environment_ynnur"]
+background_mode = 2
+sky = SubResource("Sky_5rotf")
+tonemap_mode = 2
+
+[node name="MaskMaker" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_miu5c")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = 13.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "Make your Mask"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.0
+offset_top = -256.0
+offset_right = 258.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Controls" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Controls"]
+layout_mode = 2
+text = "Controls"
+
+[node name="BaseColour" type="HBoxContainer" parent="HBoxContainer/Controls"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BaseColourButton" type="Button" parent="HBoxContainer/Controls/BaseColour"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mask Base Colour"
+
+[node name="BaseColourPreview" type="ColorRect" parent="HBoxContainer/Controls/BaseColour"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+color = Color(0.9490196, 0.9411765, 0.9372549, 1)
+
+[node name="BrushColour" type="HBoxContainer" parent="HBoxContainer/Controls"]
+layout_mode = 2
+theme_override_constants/separation = 57
+
+[node name="DrawColourButton" type="Button" parent="HBoxContainer/Controls/BrushColour"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Brush Colour"
+
+[node name="DrawColourPreview" type="ColorRect" parent="HBoxContainer/Controls/BrushColour"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ClearButton" type="Button" parent="HBoxContainer/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear"
+
+[node name="Mask+ColourWheels" type="VBoxContainer" parent="HBoxContainer"]
+custom_minimum_size = Vector2(298, 524)
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HBoxContainer/Mask+ColourWheels"]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Mask+ColourWheels/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="Drawer" type="ColorRect" parent="HBoxContainer/Mask+ColourWheels/SubViewportContainer/SubViewport"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_35qqh")
+
+[node name="Guide" type="TextureRect" parent="HBoxContainer/Mask+ColourWheels/SubViewportContainer/SubViewport"]
+offset_left = -2.84
+offset_top = -3.84
+offset_right = 253.16
+offset_bottom = 252.16
+scale = Vector2(1.03, 1.03)
+mouse_filter = 2
+texture = ExtResource("4_miu5c")
+expand_mode = 1
+
+[node name="DrawColourPicker" type="ColorPicker" parent="HBoxContainer/Mask+ColourWheels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+edit_alpha = false
+edit_intensity = false
+picker_shape = 2
+can_add_swatches = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="BaseColourPicker" type="ColorPicker" parent="HBoxContainer/Mask+ColourWheels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+color = Color(0.9490196, 0.94117653, 0.9372549, 1)
+edit_alpha = false
+edit_intensity = false
+picker_shape = 2
+can_add_swatches = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="3DSubViewport" type="SubViewportContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/3DSubViewport"]
+handle_input_locally = false
+size = Vector2i(256, 512)
+render_target_update_mode = 4
+
+[node name="3DUI" type="Node3D" parent="HBoxContainer/3DSubViewport/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)
+
+[node name="Ghost" type="Node3D" parent="HBoxContainer/3DSubViewport/SubViewport/3DUI"]
+script = ExtResource("3_kcflt")
+
+[node name="Ghost" type="MeshInstance3D" parent="HBoxContainer/3DSubViewport/SubViewport/3DUI/Ghost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0281277, 0)
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_miu5c")
+skeleton = NodePath("")
+
+[node name="Mask" type="MeshInstance3D" parent="HBoxContainer/3DSubViewport/SubViewport/3DUI/Ghost"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 2.034236, 1.0480618)
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_07q7c")
+skeleton = NodePath("")
+
+[node name="Camera3D" type="Camera3D" parent="HBoxContainer/3DSubViewport/SubViewport/3DUI"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3979609, 3.875492)
+current = true
+
+[node name="Wall" type="MeshInstance3D" parent="HBoxContainer/3DSubViewport/SubViewport/3DUI"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.032743454, 0.4114647, -1.0413437)
+mesh = SubResource("PlaneMesh_3f0tl")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_kj0ud")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="HBoxContainer/3DSubViewport/SubViewport/3DUI"]
+environment = SubResource("Environment_ynnur")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="HBoxContainer/3DSubViewport/SubViewport/3DUI"]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 16.485935, -4.8586197)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Please be respectful"
+horizontal_alignment = 1
+
+[node name="JoinButton" type="Button" parent="HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Join the Party!"
+
+[node name="InGameOptions" parent="." instance=ExtResource("2_5rotf")]
+layout_mode = 1

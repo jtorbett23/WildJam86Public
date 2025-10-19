@@ -1,0 +1,101 @@
+[gd_scene load_steps=8 format=4 uid="uid://bloiatso8dhks"]
+
+[ext_resource type="Texture2D" uid="uid://b2q3whotws6al" path="res://blender/Podium_PodiumFront.png" id="1_hqaaq"]
+[ext_resource type="Script" uid="uid://dd7ebq6yfpnv" path="res://podium.gd" id="1_pxmsk"]
+[ext_resource type="PackedScene" uid="uid://2688oavrh8v8" path="res://blender/Mask.glb" id="3_ybcbc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pxmsk"]
+resource_name = "Podium"
+cull_mode = 2
+diffuse_mode = 3
+albedo_color = Color(0.89019376, 0.7960789, 0.6470591, 1)
+roughness = 0.5
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybcbc"]
+resource_name = "PodiumFront"
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("1_hqaaq")
+roughness = 0.5
+disable_receive_shadows = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ktc85"]
+_surfaces = [{
+"aabb": AABB(-4.5, -1.5, -1.5, 9, 3, 3),
+"format": 34896613377,
+"index_count": 78,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAACAAMAAQAFAAMABAAGAAIABwAFAAEABwAIAAUABwAJAAgABwAKAAkACwAKAAcAAAALAAEADAAJAAoACwAMAAoADAANAAkADgANAAwADgAMAAsAAAAOAAsAAAAPAA4AAAAQAA8AAAARABAABgARAAAAEAARABIABgASABEAEAASABMABAASAAYABAATABIA"),
+"name": "Podium",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("VVUAAAAAAACqqv//AAAAAFVV//8AAAAAVVX/////AABVVT6V//8AAKqq/////wAAVVU+lQAAAACqqsBqAAAAAKqqwGr//wAA///Aav//AAD//8BqAAAAAKqqAAAAAAAA//8AAAAAAAD//wAA//8AAKqqAAD//wAAVVUAAP//AAAAAAAA//8AAAAAAAAAAAAAAAA+lQAAAAAAAD6V//8AAA==")
+}, {
+"aabb": AABB(-4.5, -1.5, 1.5, 9, 3, 1e-05),
+"format": 34896613377,
+"index_count": 18,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAEAAUAAwAFAAYABwAIAAAABwAJAAgA"),
+"name": "PodiumFront",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 10,
+"vertex_data": PackedByteArray("qqoAAAAAAABVVf//AAAAAKqq//8AAAAAVVUAAAAAAAAAAAAAAAAAAAAAPpUAAAAAVVU+lQAAAACqqsBqAAAAAP//AAAAAAAA///AagAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wuh2m"]
+resource_name = "Podium_Cube"
+_surfaces = [{
+"aabb": AABB(-4.5, -1.5, -1.5, 9, 3, 3),
+"attribute_data": PackedByteArray("/1//v/+f/3//n/+//1//f/8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/AAD//wAA//8AAP//AAD//696/3//n/8//5//f696/z9Phf///5//v/+f//9Phf+/AAD//wAA//8AAP//AAD///9f/3+vev8/r3r/f/9f/z8AAP//AAD//wAA//8AAP//r3r/f696/z+vev8/r3r/f/9f//9Phf+/T4X///9f/79Phf//T4X/v0+F/79Phf//AAD//wAA//8AAP//AAD//w=="),
+"format": 34896613399,
+"index_count": 78,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEA"),
+"material": SubResource("StandardMaterial3D_pxmsk"),
+"name": "Podium",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 52,
+"vertex_data": PackedByteArray("VVUAAAAA//+qqv//AAD//1VV//8AAP//qqoAAAAA//9VVQAAAAD/v6qqAAD///+/qqoAAAAA/79VVQAA////v6qq//8AAP//VVX///////9VVf//AAD//6qq////////qqoAAAAA/////8BqAAD//6qqwGoAAP////8AAAAA//+qqsBqAABU1aqq/////1TVqqr//wAAVNWqqsBq//9U1VVVPpX//1TVVVX//wAAVNVVVf////9U1VVVPpUAAFTVVVU+lQAA//8AAAAAAAD//1VVAAAAAP//AAA+lQAA/////wAAAABU1f//wGr//1TV///AagAAVNX//wAA//9U1aqqAAD///+///8AAAAA/7+qqgAAAAD/v///AAD///+/qqrAagAA/7///8Bq////v6qqwGr///+////AagAA/78AAAAA//9U1QAAPpUAAFTVAAA+lf//VNUAAAAAAABU1VVVPpX///+/AAA+lQAA/79VVT6VAAD/vwAAPpX///+/VVUAAAAA/78AAAAA////v1VVAAD///+/AAAAAAAA/7//v/+//7//v/+//7//v/+/AAD/fwAA/38AAP9/AAD/f/9//7//f/+//3//v/9//7////9/////f////3////9/qiqqKqoqqiqqKqoqqiqqKlTVVNVU1VTVVNVU1VTVVNX///9/////f////3////9/qiqqKqoqqiqqKqoqqiqqKgAA/38AAP9/AAD/fwAA/3////9/////f////3////9/VNVU1VTVVNVU1VTVVNVU1f///3////9/////f////38AAP9/AAD/fwAA/38AAP9/")
+}, {
+"aabb": AABB(-4.5, -1.5, 1.5, 9, 3, 1e-05),
+"attribute_data": PackedByteArray("Pak25cFWyBo9qcgawVY25T2pzJC6+zblPak25br7zJDBVjblRAQyb8FWMm9EBDbl"),
+"format": 34896613399,
+"index_count": 18,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkA"),
+"material": SubResource("StandardMaterial3D_ybcbc"),
+"name": "PodiumFront",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("qqoAAAAAAIBVVf//AAAAgKqq//8AAACAVVUAAAAAAICqqsBqAAAAgP//AAAAAACAqqoAAAAAAID//8BqAAAAgFVVAAAAAACAAAA+lQAAAIBVVT6VAAAAgAAAAAAAAACA/3////9/////f////3////9/////f////3////9/////f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ktc85")
+
+[node name="Podium" type="Node3D"]
+script = ExtResource("1_pxmsk")
+
+[node name="Podium2" type="Node3D" parent="."]
+
+[node name="Podium" type="MeshInstance3D" parent="Podium2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, 0, 0)
+mesh = SubResource("ArrayMesh_wuh2m")
+skeleton = NodePath("")
+
+[node name="Masks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.98179364)
+
+[node name="Mask1" parent="Masks" instance=ExtResource("3_ybcbc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09197688, 0.7960913, 0)
+
+[node name="Mask2" parent="Masks" instance=ExtResource("3_ybcbc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.054, -0.40604568, 0)
+
+[node name="Mask3" parent="Masks" instance=ExtResource("3_ybcbc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0366106, -1.1493845, 0)
+
+[editable path="Masks/Mask1"]
+[editable path="Masks/Mask2"]
+[editable path="Masks/Mask3"]
